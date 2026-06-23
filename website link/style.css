@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Outfit',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#070b1a;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ff4d6d;
+    border-radius:50%;
+    filter:blur(180px);
+    top:-150px;
+    left:-150px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#00e5ff;
+    border-radius:50%;
+    filter:blur(180px);
+    bottom:-150px;
+    right:-150px;
+    z-index:-1;
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:4rem;
+    background:linear-gradient(90deg,#ff4d6d,#00e5ff,#ffd60a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:3px;
+}
+
+header h3{
+    margin-top:10px;
+    color:#00e5ff;
+}
+
+header p{
+    margin-top:10px;
+    color:#ddd;
+}
+#overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;          /* ஆரம்பத்தில் hidden */
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    overflow-x: hidden;
+    transition: 0.5s;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#overlay a{
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    margin: 10px;
+}
+.menu-btn{
+    position: fixed;
+    top: 40px;      /* 20px இருந்தால் 40px அல்லது 50px போடலாம் */
+    left: 20px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Navigation */
+nav{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:20px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50px;
+    backdrop-filter:blur(15px);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:30px;
+    transition:.4s;
+}
+
+nav a:hover{
+    background:linear-gradient(45deg,#ff4d6d,#00e5ff);
+    transform:translateY(-5px);
+}
+
+/* Sections */
+section{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    transition:.5s;
+}
+
+section:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,229,255,0.25);
+}
+
+section h2{
+    font-size:2rem;
+    margin-bottom:20px;
+    color:#00e5ff;
+}
+
+/* Profile Image */
+img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:5px solid #00e5ff;
+    object-fit:cover;
+    transition:.5s;
+}
+
+img:hover{
+    transform:scale(1.08);
+}
+
+/* Skills */
+ul{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    list-style:none;
+}
+
+ul li{
+    padding:12px 20px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff4d6d,#7b2ff7);
+    font-weight:600;
+}
+
+/* Projects */
+h3{
+    color:#ffd60a;
+    margin-top:15px;
+}
+
+p{
+    margin-top:10px;
+    line-height:1.8;
+}
+
+/* Links */
+a{
+    color:#00e5ff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+a:hover{
+    color:#ffd60a;
+}
+
+/* Form */
+input,textarea{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    margin-top:10px;
+}
+
+input[type="submit"]{
+    background:linear-gradient(45deg,#ff4d6d,#00e5ff);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+input[type="submit"]:hover{
+    opacity:0.8;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+}
+
+footer p{
+    color:#aaa;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+header h1{
+    font-size:2.5rem;
+}
+
+section{
+    padding:20px;
+}
+
+img{
+    width:140px;
+    height:140px;
+}
+
+ul{
+    flex-direction:column;
+}
+}
+.close-btn{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    color:white;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
